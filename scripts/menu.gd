@@ -16,7 +16,7 @@ var selected := 0
 var show_help := false
 var item_labels: Array = []
 var help_panel: Control
-var title_lbl: Label
+var title_logo: TextureRect
 var press_lbl: Label
 
 
@@ -29,20 +29,23 @@ func _ready() -> void:
 	for d in ["n", "nw", "ne"]:
 		car_tex[d] = load("res://assets/sprites/cars/player_%s.png" % d)
 
-	title_lbl = _label("SUNDOWN RUN", 96, YELLOW)
-	title_lbl.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	title_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.position.y = 36
-	title_lbl.label_settings.outline_size = 22
-	title_lbl.label_settings.shadow_size = 1
-	title_lbl.label_settings.shadow_color = PINK
-	title_lbl.label_settings.shadow_offset = Vector2(6, 6)
+	title_logo = TextureRect.new()
+	title_logo.texture = load("res://assets/ui/logo.png")
+	title_logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	title_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	title_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	title_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_logo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	title_logo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	title_logo.custom_minimum_size = Vector2(540, 213)
+	title_logo.size = Vector2(540, 213)
+	title_logo.position = Vector2(-270, 8)
+	add_child(title_logo)
 	var tag := _label("COASTAL ARCADE RACER  ·  1986 SPIRIT", 18, CYAN)
 	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tag.position.y = 158
+	tag.position.y = 224
 
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -50,10 +53,10 @@ func _ready() -> void:
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 6)
-	box.position.y -= 10
+	box.position.y += 16
 	add_child(box)
 	for i in ITEMS.size():
-		var l := _label(ITEMS[i], 34, Color.WHITE)
+		var l := _label(ITEMS[i], 30, Color.WHITE)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.mouse_filter = Control.MOUSE_FILTER_STOP
 		l.gui_input.connect(_on_item_input.bind(i))
@@ -163,7 +166,7 @@ func _process(delta: float) -> void:
 		lbl.text = ("▶ %s ◀" % ITEMS[i]) if on else ITEMS[i]
 		lbl.label_settings.font_color = YELLOW if on else Color.WHITE
 	press_lbl.modulate.a = 0.5 + 0.5 * sin(t * 4.0)
-	title_lbl.position.y = 36 + sin(t * 1.6) * 4.0
+	title_logo.position = Vector2(size.x * 0.5 - title_logo.size.x * 0.5, 8 + sin(t * 1.6) * 4.0)
 	queue_redraw()
 
 

@@ -1,4 +1,4 @@
-# Sundown Run
+# Known Run
 
 A fast arcade driving game in the spirit of mid-80s sprite-scaling racers, built in Godot 4.
 The road, hills and camera are real 3D; everything else is pixel art placed in the 3D scene and

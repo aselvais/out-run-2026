@@ -130,7 +130,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_ground()
 	_build_horizon()
-	_build_gate(40.0, "SUNDOWN RUN", Color(0.95, 0.3, 0.45))
+	_build_gate(40.0, "KNOWN RUN", Color(0.95, 0.3, 0.45))
 	for cp in checkpoints:
 		_build_gate(cp, "CHECKPOINT", Color(0.2, 0.75, 0.85))
 	_build_gate(goal_s, "GOAL", Color(1.0, 0.75, 0.2))
