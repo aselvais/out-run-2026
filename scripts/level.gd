@@ -142,6 +142,9 @@ func _ready() -> void:
 	hud = Hud.new()
 	add_child(hud)
 	hud.set_course(goal_s, checkpoints)
+	if Controls.mobile_controls_on():
+		add_child(preload("res://scripts/touch_controls.gd").new())
+		hud.lift_dashboard(120.0)
 	_update_camera(0.0)
 
 

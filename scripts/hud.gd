@@ -1,5 +1,7 @@
 class_name Hud
 extends CanvasLayer
+
+var dash: Array = []   # speedo, km/h and gear labels, moved up when touch controls are shown
 ## 80s arcade-style overlay: score, big countdown timer, stage name,
 ## speedometer + gear, course progress strip and centre messages.
 
@@ -74,6 +76,7 @@ func _ready() -> void:
 	gear_lbl.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	gear_lbl.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	gear_lbl.position += Vector2(-40, -100)
+	dash = [speed_lbl, kmh, gear_lbl]
 
 	rev_back = ColorRect.new()
 	rev_back.color = Color(0, 0, 0, 0.45)
@@ -135,6 +138,12 @@ func _label(parent: Control, text: String, size: int, col: Color, pos: Vector2) 
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(l)
 	return l
+
+
+## Raises the speedometer block so the on-screen pedals do not cover it.
+func lift_dashboard(px: float) -> void:
+	for n in dash:
+		n.position.y -= px
 
 
 func set_course(goal: float, checkpoints: Array) -> void:

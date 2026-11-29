@@ -30,10 +30,38 @@ static func sound_on() -> bool:
 	return not AudioServer.is_bus_mute(0)
 
 
+static var _mobile := false
+
+
 static func set_sound(on: bool) -> void:
 	AudioServer.set_bus_mute(0, not on)
+	_save("audio", "sound", on)
+
+
+## True on phones / tablets (native or mobile web), where touch controls default on.
+static func is_mobile_device() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
+static func mobile_controls_on() -> bool:
+	return _mobile
+
+
+static func set_mobile_controls(on: bool) -> void:
+	_mobile = on
+	_save("controls", "mobile", on)
+
+
+static func toggle_mobile_controls() -> bool:
+	set_mobile_controls(not _mobile)
+	return _mobile
+
+
+## Writes one key to the settings file, keeping the other sections intact.
+static func _save(section: String, key: String, value: Variant) -> void:
 	var cfg := ConfigFile.new()
-	cfg.set_value("audio", "sound", on)
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value(section, key, value)
 	cfg.save(SETTINGS_PATH)
 
 
@@ -48,6 +76,7 @@ static func ensure() -> void:
 		var cfg := ConfigFile.new()
 		if cfg.load(SETTINGS_PATH) == OK:
 			AudioServer.set_bus_mute(0, not bool(cfg.get_value("audio", "sound", true)))
+		_mobile = bool(cfg.get_value("controls", "mobile", is_mobile_device()))
 	for action in MAP:
 		if InputMap.has_action(action):
 			continue

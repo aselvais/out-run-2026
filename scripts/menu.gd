@@ -6,7 +6,7 @@ const YELLOW := Color(1.0, 0.86, 0.22)
 const PINK := Color(1.0, 0.35, 0.62)
 const CYAN := Color(0.35, 0.95, 1.0)
 const INK := Color(0.12, 0.03, 0.18)
-var ITEMS := ["START RACE", "HOW TO PLAY", "SOUND: ON", "QUIT"]
+var ITEMS := ["START RACE", "HOW TO PLAY", "SOUND: ON", "MOBILE CONTROLS", "QUIT"]
 
 var horizon: Texture2D
 var car_tex: Dictionary = {}
@@ -74,6 +74,7 @@ func _ready() -> void:
 
 	_build_help()
 	_refresh_sound()
+	_refresh_mobile()
 
 
 func _label(text: String, size: int, col: Color) -> Label:
@@ -132,6 +133,10 @@ func _refresh_sound() -> void:
 	ITEMS[2] = "SOUND: ON" if Controls.sound_on() else "SOUND: OFF"
 
 
+func _refresh_mobile() -> void:
+	ITEMS[3] = "[X] MOBILE CONTROLS" if Controls.mobile_controls_on() else "[ ] MOBILE CONTROLS"
+
+
 func _activate() -> void:
 	match selected:
 		0: get_tree().change_scene_to_file("res://scenes/level1.tscn")
@@ -141,7 +146,10 @@ func _activate() -> void:
 		2:
 			Controls.toggle_sound()
 			_refresh_sound()
-		3: get_tree().quit()
+		3:
+			Controls.toggle_mobile_controls()
+			_refresh_mobile()
+		4: get_tree().quit()
 
 
 func _process(delta: float) -> void:
